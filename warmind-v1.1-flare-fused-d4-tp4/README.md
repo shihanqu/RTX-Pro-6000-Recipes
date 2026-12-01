@@ -1,5 +1,7 @@
 # WARMIND v1.1 FLARE-Fused D4
 
+> **Obsolete: use [WARMIND 1.2 CSF D7 (pinned upstream launch recipe)](https://huggingface.co/jcartu/WARMIND-1017-FLARE-CSF-gb202/blob/1d95d8c11b099cdc7b09635ac50fb338d74aba0c/README.md) for new deployments.** In a matched four-GPU test it was faster at C1, C2, C8 and C32, provided 30.54% more shared KV capacity, and passed the same Estonia and vision checks. See the [settings, results and individual measurements](../warmind-v1.2-csf-d7-tp4/). The instructions below are retained for historical reproducibility; the original D7 reference below is **not** the 1.2 CSF replacement.
+
 Serve [WARMIND-1017 v1.1](https://huggingface.co/jcartu/WARMIND-1017/tree/a6382f222da49b7109586eecbe1e53a10a4e0637) on four RTX PRO 6000 Blackwell Workstation 96 GB GPUs. This recipe starts with the **native WARMIND checkpoint**, exports new TP4 graphs with four learned draft tokens and BRRR's small-batch verification fusion, then serves the signed package with an unmodified, pinned Flare runtime. Vision and 32 simultaneous text streams are enabled. **Changing a runtime flag on the publisher's D7 package does not produce this D4 export.**
 
 ## Measured performance
